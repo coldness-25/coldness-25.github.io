@@ -5933,3 +5933,160 @@ html, body { overflow-x: clip; }
   .rm-picks button { font-size: 0.85rem; padding: 0.7rem 0.95rem; }
 }
 @media (prefers-reduced-motion: reduce) { .rm-trail { animation: none; } }
+
+/* ---------- Dec 2026: role line, four detailed cases ---------- */
+/* The hero says what Phaneendra does before anything else. */
+.sh-role {
+  grid-column: 1 / -1;
+  margin: 0 0 clamp(1rem, 2.6vh, 1.8rem);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem 0.6rem;
+  font-family: var(--display);
+  font-size: clamp(1.15rem, 2vw, 1.75rem);
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+.sh-role strong {
+  flex-basis: 100%;
+  margin-bottom: 0.2rem;
+  font-weight: 800;
+}
+.sh-role small {
+  flex-basis: 100%;
+  font: 700 clamp(0.68rem, 0.9vw, 0.8rem) / 1.5 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+
+.works-intro {
+  max-width: 46rem;
+  margin: -2rem auto 3rem;
+  text-align: center;
+  font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+  line-height: 1.6;
+  color: #3d3c38;
+}
+.work-fit {
+  margin-top: 1.3rem;
+  padding-top: 1rem;
+  border-top: 1px dashed rgb(17 17 16 / 0.3);
+}
+.work-fit-tag {
+  margin: 0 0 0.6rem;
+  font: 700 0.66rem var(--mono);
+  letter-spacing: 0.16em;
+  color: #d6532b;
+}
+.work-fit ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.work-fit li {
+  padding: 0.35rem 0.7rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+/* Case dialog: the hiring-manager summary and the deliverables. */
+.cs-fit {
+  background: #151513;
+  color: #ece6d9;
+}
+.cs-fit-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: start;
+}
+.cs-fit-lead {
+  margin: 0 0 1.3rem;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(1.15rem, 1.9vw, 1.5rem);
+  letter-spacing: -0.025em;
+  line-height: 1.35;
+}
+.cs-fit-shows {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cs-fit-shows li {
+  padding: 0.38rem 0.75rem;
+  border-radius: 999px;
+  background: #efc650;
+  color: #151513;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+.cs-facts {
+  margin: 0;
+  display: grid;
+  gap: 0;
+  border-top: 1px solid rgb(241 235 223 / 0.2);
+}
+.cs-facts div {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid rgb(241 235 223 / 0.2);
+}
+.cs-facts dt {
+  font: 700 0.64rem var(--mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #a7a197;
+}
+.cs-facts dd {
+  margin: 0.25rem 0 0;
+  line-height: 1.45;
+}
+.cs-deliv-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: deliv;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 0.8rem;
+}
+.cs-deliv-list li {
+  counter-increment: deliv;
+  position: relative;
+  padding: 1rem 1rem 1rem 3.1rem;
+  background: #f6f2ea;
+  border: 1.5px solid #151513;
+  border-radius: 10px;
+  line-height: 1.55;
+}
+.cs-deliv-list li::before {
+  content: counter(deliv, decimal-leading-zero);
+  position: absolute;
+  left: 1rem;
+  top: 1rem;
+  font: 700 0.75rem var(--mono);
+  color: #d6532b;
+}
+.dg-box.hot {
+  stroke: #d6532b;
+  stroke-width: 2;
+}
+@media (max-width: 800px) {
+  .cs-fit-grid {
+    grid-template-columns: 1fr;
+  }
+  .works-intro {
+    margin-top: -1rem;
+  }
+}

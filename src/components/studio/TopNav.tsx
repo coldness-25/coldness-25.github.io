@@ -3,9 +3,9 @@ import { RollText } from "./RollText";
 
 const links = [
   { href: "#about", label: "About" },
+  { href: "#record", label: "Experience" },
   { href: "#works", label: "Works" },
   { href: "#services", label: "Services" },
-  { href: "#record", label: "Record" },
   { href: "#contact", label: "Connect" },
 ];
 

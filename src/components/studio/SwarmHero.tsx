@@ -8,6 +8,11 @@ function Words({ stage, copy }: { stage: number; copy?: boolean }) {
   const Title = copy ? "p" : "h1";
   return (
     <div className={`sh-words ${copy ? "sh-ink" : ""}`} aria-hidden={copy || undefined}>
+      <p className="sh-role">
+        <strong>Business Analyst &amp; Consultant</strong>
+        <small>Glasgow · Ex-Accenture</small>
+        <small>MSc Business Analysis &amp; Consulting, Strathclyde</small>
+      </p>
       <Title className="sh-title" id={copy ? undefined : "hero-title"}>
         DATA <br />
         DECISIONS <span className="sh-sub">Good questions, fewer guesses.</span>
@@ -62,8 +67,8 @@ export function SwarmHero() {
       <Words stage={stage} />
       <Words stage={stage} copy />
       <p className="sr-only">
-        {identity.name}, business analyst in Glasgow. Ex-Accenture QA Test Engineer, MSc Business Analysis and
-        Consulting with Distinction.
+        {identity.name}, business analyst and consultant in Glasgow. Ex-Accenture QA Test Engineer, MSc Business
+        Analysis and Consulting at Strathclyde, expected Distinction.
       </p>
     </section>
   );

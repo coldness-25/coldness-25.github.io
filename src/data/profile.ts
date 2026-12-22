@@ -36,21 +36,21 @@ export const cover = {
   headline: "Every number has a source. Every recommendation has a reason.",
   lines: [
     "Business Analyst in Glasgow. Over two years as a QA Test Engineer at Accenture.",
-    "MSc Business Analysis and Consulting, Distinction, University of Strathclyde.",
+    "MSc Business Analysis and Consulting, University of Strathclyde, expected Distinction.",
     "Most recently: helped NHS Lanarkshire decide how to close a 19-point deprivation gap in bowel screening.",
   ],
   caption: "SUBJECT: P. YEMINEDI · GLASGOW · 2026",
   backNote:
-    "Business analyst. Ex-Accenture. MSc Distinction, Strathclyde. Ask me about the NHS screening project.",
+    "Business analyst. Ex-Accenture. MSc Strathclyde, expected Distinction. Ask me about the NHS screening project.",
   backStamp: "FILED · GLASGOW · 2026",
-  stamp: "MSc · DISTINCTION",
+  stamp: "MSc · EXPECTED DISTINCTION",
 };
 
 export const letter = {
   dateLine: "Glasgow, December 2026",
   salutation: "To whom it may concern,",
   paragraphs: [
-    "I'm a business analyst based in Glasgow. For over two years at Accenture I worked as a QA Test Engineer on an enterprise pricing platform, between business users and developers, making sure what shipped matched what was asked for. I then completed an MSc in Business Analysis and Consulting at Strathclyde Business School with a Distinction. My final project helped NHS Lanarkshire's public health team decide how to raise bowel screening uptake in its most deprived areas.",
+    "I'm a business analyst based in Glasgow. For over two years at Accenture I worked as a QA Test Engineer on an enterprise pricing platform, between business users and developers, making sure what shipped matched what was asked for. I am now completing an MSc in Business Analysis and Consulting at Strathclyde Business School, where I am on track for a Distinction. My final project helped NHS Lanarkshire's public health team decide how to raise bowel screening uptake in its most deprived areas.",
     "I started with a B.Com (Computers) in Hyderabad, which mixed commerce with computing. At Accenture I learned that the gap between what stakeholders ask for and what gets built lands on the tester's desk first. I rebuilt our UAT around how business users actually priced and approved deals, and business approval turnaround fell by about 30%. I won the Bright Beginners Award in my first quarter.",
     "I came to Glasgow on an £11,000 merit scholarship, the Dean's Excellence Scholarship. The MSc gave me a toolkit for structuring problems and deciding under uncertainty, and a run of client-style projects in public health, public sector digital services, manufacturing and strategy.",
     "Alongside my studies I work at a 24/7 McDonald's, and I have worked on a food production line and as a steward at Hampden Park and Murrayfield. That work taught me pace, pressure and how operations really run. One rota problem became an MSc project.",
@@ -105,7 +105,7 @@ export const additionalWork: LedgerEntry[] = [
     bullets: [
       "Works every station on a 24/7 site, on all shifts including overnights.",
       "Named Employee of the Month within four months.",
-      "The restaurant's rota became the basis of an MSc staff scheduling project (Case 08).",
+      "The restaurant's rota became the basis of an MSc staff scheduling project.",
     ],
   },
   {
@@ -168,6 +168,9 @@ export type CaseFile = {
   visual?: CaseVisual;
   tools?: string;
   exhibit?: { label: string; href: string };
+  // Written for the hiring manager: why this case is on the site at all.
+  fit: { headline: string; shows: string[]; facts: { label: string; value: string }[] };
+  deliverables: string[];
 };
 
 export const caseFiles: CaseFile[] = [
@@ -258,6 +261,25 @@ export const caseFiles: CaseFile[] = [
         caption: "Reaching 75% needs about eight times what the modelled actions could deliver.",
       },
     ],
+    fit: {
+      headline:
+        "A real client, a real decision and every number traceable. Of everything on this site, it is the closest to a BA or consulting engagement: a brief from a public health team, scoped to what the client controls, and a recommendation they can act on.",
+      shows: ["Client engagement", "Problem scoping", "Options appraisal", "Quality assurance", "Decision reporting"],
+      facts: [
+        { label: "Client", value: "NHS Lanarkshire, Department of Public Health" },
+        { label: "Type", value: "MSc client project (dissertation)" },
+        { label: "Audience", value: "A public health consultant" },
+        { label: "Delivered", value: "November 2026" },
+      ],
+    },
+    deliverables: [
+      "A decision report for the Department of Public Health, with recommendations in priority order.",
+      "A scenario model of what a 75% uptake target would take and what it would bring.",
+      "An intervention model by deprivation quintile, with Monte Carlo uncertainty and sensitivity testing.",
+      "An MCDA ranking of the options, stress-tested with SMAA across 20,000 weight sets.",
+      "A design for a local trial, with the sample size needed in each arm.",
+      "A live Excel workbook, 58 Python scripts and 340 automated checks, so the team can trace any figure or set its own priorities.",
+    ],
     tools: "Python (NumPy, matplotlib), Excel, CATWOE, slope index of inequality, Monte Carlo, MCDA, SMAA",
   },
   {
@@ -333,6 +355,25 @@ export const caseFiles: CaseFile[] = [
         caption: "Priority score for the top 10 authorities. Blaenau Gwent leads.",
       },
     ],
+    fit: {
+      headline:
+        "Deciding where a public budget should go, then putting a person behind the numbers. It is public sector BA work in miniature: audit the data, challenge the first answer, map the user journey and prioritise the fixes with their trade-offs stated.",
+      shows: ["Data audit", "Prioritisation", "Personas and journeys", "Challenging assumptions", "Stakeholder pitch"],
+      facts: [
+        { label: "Brief", value: "Set by Hippo Digital for the Office for National Statistics" },
+        { label: "Scope", value: "All 328 local authorities in England and Wales" },
+        { label: "Decision", value: "Where to spend a finite digital inclusion budget" },
+        { label: "Delivered", value: "June 2026" },
+      ],
+    },
+    deliverables: [
+      "A joined dataset for all 328 local authorities: ONS online response shares with four Census topic tables.",
+      "A demographic risk index, with a stated reason for every weight.",
+      "A Realised Risk Score and a shortlist of five priority authorities.",
+      "A sensitivity test of the ranking across four weighting scenarios.",
+      "A persona and a five-stage citizen journey showing where the census loses people.",
+      "An impact/feasibility matrix of six interventions, and three recommendations with their trade-offs.",
+    ],
     tools: "Excel, weighting and sensitivity testing, personas, journey mapping, impact/feasibility matrix",
   },
   {
@@ -395,67 +436,30 @@ export const caseFiles: CaseFile[] = [
       { src: "/cases/globaltech-wave.webp", alt: "WAVE results showing 0 errors and 0 contrast errors", caption: "WAVE: 0 errors, 0 contrast errors." },
       { src: "/cases/globaltech-lighthouse.webp", alt: "Google Lighthouse report with scores of 100", caption: "Lighthouse: 100 across the board." },
     ],
+    fit: {
+      headline:
+        "From audit to a working prototype, tested against a standard. It shows the full BA loop in one case: a business case a budget holder understands, a defensible order of work, root causes, and proof of acceptance, the same discipline as UAT.",
+      shows: ["Business case", "Prioritisation", "Root cause analysis", "Acceptance criteria", "Prototyping"],
+      facts: [
+        { label: "Brief", value: "Case set by J.P. Morgan" },
+        { label: "Organisation", value: "A 400,000-employee firm" },
+        { label: "Scope", value: "Four internal platforms rated Red" },
+        { label: "Standard", value: "WCAG 2.2 AA" },
+      ],
+    },
+    deliverables: [
+      "An MCDA ranking of the four platforms, setting the order of work.",
+      "A fault tree separating design causes from governance causes.",
+      "A redesign of all four platforms to WCAG 2.2 AA.",
+      "A live prototype stakeholders can click through.",
+      "Test evidence from axe DevTools, WAVE and Lighthouse, plus keyboard-only, 200% zoom, NVDA and Narrator checks.",
+    ],
     tools: "axe DevTools, WAVE, Lighthouse, NVDA, Narrator, Lovable",
     exhibit: { label: "Open the live prototype", href: "https://accessibility-demo.lovable.app" },
   },
   {
-    id: "tsmc",
-    number: "04",
-    title: "TSMC Strategy Review and Scenario Analysis",
-    shortTitle: "TSMC strategy",
-    category: "strategy",
-    method: "Resource-based view · VRIN · Intuitive Logics scenarios",
-    setting: "Strategy report addressed to TSMC's CEO · July 2026",
-    hook: "TSMC makes 72% of the world's foundry revenue from one island. Can the advantage survive the geography that built it?",
-    problem: [
-      "TSMC earns 72.3% of global foundry revenue and more than 90% at 7nm and below. Nearly every AI accelerator depends on its fabs on Taiwan's west coast. That concentration is the source of its advantage and, as customers and governments demand supply from elsewhere, its biggest risk.",
-      "Overseas fabs dilute gross margin by 2 to 4 points, and replicating everything fast would codify the tacit know-how that keeps rivals behind.",
-    ],
-    question: "Can TSMC's 72% foundry share survive geopolitical concentration risk?",
-    approach: [
-      {
-        title: "Appraise the capabilities",
-        text: "Resource-based view and a VRIN test of four core routines: process development, yield ramp, advanced packaging and the open innovation ecosystem.",
-      },
-      {
-        title: "Find where the fit is breaking",
-        text: "If concentration stays a passive asset, every VRIN dimension erodes at once and a core capability turns into a core rigidity.",
-      },
-      {
-        title: "Weigh three real options",
-        text: "Fortress Taiwan (change little), Global Foundry (replicate everything fast) and Distributed Excellence (a deliberate asymmetry).",
-      },
-      {
-        title: "Stress-test with scenarios",
-        text: "Six-stage Intuitive Logics: 23 driving forces scanned with STIRDEEPER, grouped into seven clusters, with the two critical uncertainties as axes for four futures to 2033.",
-      },
-      {
-        title: "Reclassify what misleads",
-        text: "Moore's Law moved to the predetermined trends; the 'silicon shield' treated as the live uncertainty rather than a settled deterrent.",
-      },
-    ],
-    outcomes: [
-      "Recommended Distributed Excellence: new nodes debut in Taiwan, overseas sites run one to two nodes behind, and process transfer becomes a repeatable capability no rival can match.",
-      "Overseas fabs reframed from defensive concessions into options on alternative futures.",
-      "Investment released in tranches against early-warning signposts, so the CEO commits as the future reveals itself.",
-    ],
-    baLens: [
-      { skill: "Strategic framing", text: "Named the one integrated issue behind many symptoms before reaching for options." },
-      { skill: "Options appraisal", text: "Laid out change-little, change-fast and a designed middle path, and argued the choice against clear criteria." },
-      { skill: "Scenario planning", text: "Built futures from evidence and used them to test a recommendation, not decorate it." },
-      { skill: "Executive communication", text: "Wrote for a CEO: a clear recommendation, the reasoning, and the signals to watch." },
-    ],
-    figures: [
-      { value: "72%", label: "foundry share" },
-      { value: "23", label: "driving forces" },
-      { value: "4", label: "scenarios" },
-    ],
-    visual: "tsmc-scenarios",
-    tools: "RBV, VRIN, Intuitive Logics scenario planning, STIRDEEPER",
-  },
-  {
     id: "wballoys",
-    number: "05",
+    number: "04",
     title: "WB Alloys Document Control and Information Architecture",
     shortTitle: "WB Alloys documents",
     category: "strategy",
@@ -507,339 +511,26 @@ export const caseFiles: CaseFile[] = [
       { value: "28 to 32", label: "week roadmap" },
     ],
     visual: "wb-chain",
+    fit: {
+      headline:
+        "Classic consulting: four symptoms, one root cause, a price on the problem and a gated plan the client can run. It shows I reframe a brief before solving it, and recommend a path a 72-person firm can run without a transformation team.",
+      shows: ["Problem reframing", "Root cause analysis", "Cost of doing nothing", "Options appraisal", "Roadmaps and governance"],
+      facts: [
+        { label: "Client", value: "UK manufacturer of gas-safety-critical hose assemblies" },
+        { label: "Size", value: "£25m turnover · 72 staff · 8 legal entities" },
+        { label: "Trigger", value: "An open ISO 9001 Clause 7.5 non-conformity" },
+        { label: "At stake", value: "Four ISO certifications and supply-chain accreditations" },
+      ],
+    },
+    deliverables: [
+      "A problem chain showing how four reported complaints follow from one design failure.",
+      "An Ishikawa and McKinsey 7S diagnosis of the root cause.",
+      "A cost-of-doing-nothing estimate of about £149,000 a year, with the assumption flagged and a survey to validate it.",
+      "An options appraisal of three paths: SharePoint QMS, purpose-built eQMS, or a hybrid.",
+      "A 28 to 32 week roadmap in three phases, each ending in a hard gate with defined evidence.",
+      "A risk framework covering risk appetite, control ownership and escalation routes.",
+    ],
     tools: "Ishikawa, McKinsey 7S, options appraisal, roadmap planning",
-  },
-  {
-    id: "madltd",
-    number: "06",
-    title: "MAD Ltd Demand Forecasting",
-    shortTitle: "MAD Ltd forecasting",
-    category: "decision",
-    method: "Holt-Winters multiplicative · Excel Solver · VBA · ABC classification",
-    setting: "Demand forecasting for a 600-product manufacturer",
-    hook: "Forecast error cut from 24.8% to 7.9% by choosing a model that matches how demand actually behaves.",
-    problem: [
-      "MAD Ltd forecast every product with simple exponential smoothing. Product X1's sales were rising, from about 11 units a quarter in 2014 to about 41 in 2017, and peaked every fourth quarter with swings that grew as demand grew.",
-      "Simple smoothing assumes demand moves around a flat average, so it could follow neither the trend nor the season. The errors showed up as stockouts and inventory problems.",
-    ],
-    question: "How should the business forecast a product with both trend and seasonality?",
-    approach: [
-      {
-        title: "Read the data first",
-        text: "A trend, plus seasonal swings that scale with the level of demand, pointed to a multiplicative model rather than an additive one.",
-      },
-      {
-        title: "Build it in the open",
-        text: "Holt-Winters in plain Excel formulas so operations staff can check the maths, with the VBA functions stored in the workbook for IT to automate later.",
-      },
-      {
-        title: "Optimise and check for bias",
-        text: "Solver tuned the three smoothing parameters by minimising mean squared error, and a tracking signal checked the forecasts were not biased.",
-      },
-      {
-        title: "Scale with judgement",
-        text: "An ABC classification across 600 products: Holt-Winters for high-value lines, simple smoothing kept where the extra complexity does not pay.",
-      },
-    ],
-    outcomes: [
-      "Mean absolute percentage error fell from 24.8% to 7.9%, and mean squared error from 119.88 to 5.20.",
-      "Tracking signal of 3.84, inside the ±4 control limits, so the model is unbiased.",
-      "2018 quarterly forecasts of 40.4, 47.4, 35.7 and 73.3 units, with a fourth-quarter seasonal index of 1.447.",
-      "Advice to plan procurement and production around the fourth-quarter peak, about 45% above baseline.",
-    ],
-    baLens: [
-      { skill: "Fit the method to the problem", text: "Diagnosed why the existing method failed before proposing a new one." },
-      { skill: "Models people can audit", text: "Kept the logic in visible cells so the people using the forecast can trust it." },
-      { skill: "From numbers to operations", text: "Turned accuracy statistics into a procurement plan." },
-      { skill: "Proportionate rollout", text: "Matched effort to value across 600 products rather than applying one model everywhere." },
-    ],
-    figures: [
-      { value: "24.8% → 7.9%", label: "MAPE" },
-      { value: "119.88 → 5.20", label: "MSE" },
-      { value: "600", label: "products in rollout" },
-    ],
-    visual: "mad-forecast",
-    tools: "Excel, Solver, VBA",
-  },
-  {
-    id: "solar",
-    number: "07",
-    title: "Solar-plus-Battery Investment Sizing",
-    shortTitle: "Solar-plus-battery MILP",
-    category: "decision",
-    method: "Mixed-integer linear programming · Equivalent annual cost · Big-M fixed charge",
-    setting: "A 10,000 m² UK distribution warehouse · individual assignment",
-    hook: "How much solar and battery should a warehouse buy? A mixed-integer model that keeps 'install nothing' honestly on the table.",
-    problem: [
-      "A regional distribution warehouse pays about £0.26 per kWh for electricity and has a wide, flat, unused roof. Solar can offset imported power, and a battery can move surplus from low-value export into higher-value use on site.",
-      "The firm has to choose how big a system to install within a £600,000 capital budget and the usable roof, against one-off project costs that make doing nothing a real option.",
-    ],
-    question: "What size of system minimises cost within the capital budget and the roof?",
-    approach: [
-      {
-        title: "Define the decisions",
-        text: "Five continuous variables (solar size, battery size, energy used on site, exported and imported) and two yes/no install decisions.",
-      },
-      {
-        title: "Choose a fair objective",
-        text: "Minimise equivalent annual cost, annualising capital with a capital recovery factor so one-off spend and yearly bills compare on the same basis.",
-      },
-      {
-        title: "Write the constraints",
-        text: "Energy balance, self-consumption with battery time-shifting, roof area, capital budget, big-M fixed-charge links, and 'battery only if solar'.",
-      },
-      {
-        title: "Source every number",
-        text: "Solar yield, installed costs, grid and export prices and roof density each taken from cited UK sources.",
-      },
-      {
-        title: "Be honest about the model",
-        text: "Proportionality, additivity, divisibility and determinism examined one by one, with where each breaks down.",
-      },
-    ],
-    outcomes: [
-      "A complete, solver-ready model instantiated with UK data.",
-      "The battery's self-consumption term identified as the most optimistic simplification, and the first to refine.",
-      "A clear next step: a multi-period version that tracks the battery's state of charge through the day.",
-    ],
-    baLens: [
-      { skill: "Structuring a capital decision", text: "Turned 'should we go solar?' into explicit decisions, constraints and a single comparable cost." },
-      { skill: "Explicit assumptions", text: "Wrote down where the model is wrong as well as where it is right." },
-      { skill: "Evidence-based inputs", text: "Every parameter has a source a finance team can check." },
-      { skill: "Translating for decision-makers", text: "Explained an optimisation model in terms of cost, risk and what to refine next." },
-    ],
-    figures: [
-      { value: "7", label: "decision variables" },
-      { value: "£600k", label: "capital budget" },
-      { value: "10,000 m²", label: "warehouse" },
-    ],
-    visual: "solar-model",
-    tools: "MILP formulation, capital recovery factor, investment appraisal",
-  },
-  {
-    id: "mcdonalds",
-    number: "08",
-    title: "Staff Scheduling at a 24/7 McDonald's with an LLM",
-    shortTitle: "LLM staff scheduling",
-    category: "ai",
-    method: "Optimisation formulation · Critical evaluation of AI output",
-    setting: "The 24-hour Glasgow restaurant where I work · MSc Business Analytics",
-    hook: "An AI wrote a textbook-perfect scheduling model that could not run a real Saturday. The lesson was about the cost of checking.",
-    problem: [
-      "Scheduling crew in a 24-hour restaurant is a classic optimisation problem with awkward details. Demand peaks inside shifts, shifts wrap past midnight, breaks take people off the floor, and stations need trained staff.",
-      "We tested whether a general-purpose large language model could formulate it, using floor knowledge to check the answers. We used no internal rota documents, till reports or colleague names.",
-    ],
-    question: "Can a large language model formulate a usable staff scheduling model?",
-    approach: [
-      {
-        title: "Start with almost nothing",
-        text: "A minimal prompt to see what it would ask. It asked about the deliverable, never about the restaurant.",
-      },
-      {
-        title: "Check the first answer against the floor",
-        text: "A correct ten-constraint model came back. Twenty minutes against reality found no breaks, demand assumed flat across eight-hour shifts, and a need for hundreds of availability values that do not exist.",
-      },
-      {
-        title: "Push back and ask it to argue",
-        text: "It conceded and reframed the problem: set covering to decide how many staff are needed when, rostering later, and breaks built into each shift pattern.",
-      },
-      {
-        title: "Test it under pressure",
-        text: "We claimed, confidently and wrongly, that the answer could be rounded from a relaxed model. It refused, and explained why breaks inside shifts break the maths that would allow it. None of us knew that.",
-      },
-    ],
-    outcomes: [
-      "AI was strong where checking is cheap: model structure and textbook theory.",
-      "It was silent where only floor knowledge can check the answer: real demand, breaks and station training.",
-      "A working rule: before asking, decide whether the answer can be checked against a text or only against the operation.",
-    ],
-    baLens: [
-      { skill: "Eliciting tacit requirements", text: "The hard part was knowledge that lives on the floor, not in documents. That is where a BA earns their keep." },
-      { skill: "Critical evaluation of AI", text: "Used AI as a fast drafter and kept judgement on anything that could not be cheaply verified." },
-      { skill: "Domain knowledge", text: "Working the floor made it possible to spot answers that were correct but unusable." },
-      { skill: "Responsible data use", text: "Ran the whole exercise without internal data or names." },
-    ],
-    figures: [
-      { value: "4", label: "extended exchanges" },
-      { value: "10", label: "constraints in draft one" },
-      { value: "24/7", label: "operation" },
-    ],
-    visual: "llm-verification",
-    tools: "A general-purpose LLM, optimisation formulation",
-  },
-  {
-    id: "amazon",
-    number: "09",
-    title: "Amazon Same-Day Delivery and Warehouse Worker Conditions",
-    shortTitle: "Amazon same-day delivery",
-    category: "strategy",
-    method: "Stakeholder analysis · SODA cognitive mapping · MCDA",
-    setting: "Decision support for the UK Secretary of State for Business and Trade",
-    hook: "Same-day delivery, algorithmic targets and 622 reportable injuries. Mapping who wants what before asking what to do.",
-    problem: [
-      "Amazon UK warehouses run on algorithmic management: software sets the pace and flags underperformance. Freedom of Information requests by the GMB union found 622 RIDDOR-reportable incidents between 2016/17 and 2018/19, rising each year.",
-      "Responsibility is fragmented. The Health and Safety Executive's core funding fell by about 45% in cash terms since 2010, councils depend on Amazon jobs, and consumers enjoy the speed without bearing the cost. Values conflict and no single intervention settles it.",
-    ],
-    question: "Where can the government act, and which option holds up when priorities change?",
-    approach: [
-      {
-        title: "Map the stakeholders",
-        text: "Five groups on a power-interest grid. The party most able to change the system has the least incentive to.",
-      },
-      {
-        title: "Surface how each group sees it",
-        text: "SODA cognitive maps for each group, then an aggregated map. Algorithmic targets were the keystone idea, appearing on more maps than anything else.",
-      },
-      {
-        title: "Generate genuinely different options",
-        text: "Four alternatives from the maps: a statutory cap on targets, expanded HSE inspection, a voluntary charter, and worker councils.",
-      },
-      {
-        title: "Appraise transparently",
-        text: "MCDA with worker wellbeing at 40%, economic viability 25%, governance and enforceability 20% and environment 15%, then sensitivity on the wellbeing weight.",
-      },
-    ],
-    outcomes: [
-      "The statutory cap ranked first in every weighting scenario, even with worker wellbeing weighted down to 20%.",
-      "Expanded inspection and worker councils swap places as the weights move: the real trade-off is the chance of being caught against a voice in the workplace.",
-      "The voluntary charter ranked last throughout.",
-      "Advice without a verdict: the decision-maker sees where action is feasible and what each choice trades away.",
-    ],
-    baLens: [
-      { skill: "Stakeholder analysis", text: "Made power and incentive visible, which explains why voluntary fixes stall." },
-      { skill: "Soft systems thinking", text: "Used SODA to structure a contested problem before trying to solve it." },
-      { skill: "MCDA with sensitivity", text: "Showed which conclusions hold and which depend on whose priorities win." },
-      { skill: "Neutral advice", text: "Informed a political decision without making it." },
-    ],
-    figures: [
-      { value: "622", label: "reportable incidents" },
-      { value: "5", label: "stakeholder groups" },
-      { value: "4", label: "options appraised" },
-    ],
-    images: [
-      {
-        src: "/cases/amazon-grid.webp",
-        alt: "Stakeholder power-interest grid with Amazon management and the UK Government as key players",
-        caption: "Power-interest grid: Amazon and government hold the levers.",
-      },
-      {
-        src: "/cases/amazon-soda.webp",
-        alt: "Aggregated SODA cognitive map showing the conflict between fair working conditions and shareholder returns",
-        caption: "Aggregated SODA map: the conflict at the centre of the problem.",
-      },
-    ],
-    visual: "amazon-ranking",
-    tools: "Stakeholder analysis, SODA, MCDA",
-  },
-  {
-    id: "fixfx",
-    number: "10",
-    title: "FixFX VFX Studio: Production Management System Analysis",
-    shortTitle: "FixFX VFX studio",
-    category: "digital",
-    method: "Systems analysis · Process weakness diagnosis · Prototyping",
-    setting: "Visual effects studio delivering for Netflix, Vox and PBS",
-    hook: "Two spreadsheets ran a VFX studio's production. Seven weaknesses, four critical, and a prototype showing the fix.",
-    problem: [
-      "FixFX coordinates jobs, artists and delivery deadlines across two linked Google Sheets: one for job intake and assignment, one for capacity and scheduling. Both grew organically, without formal systems design.",
-      "As volume and client compliance demands rose, manual entry across 14 or more fields per job, no validation and no live view created real risks: double-booked artists, overbooking, missed deadlines and shots filed against the wrong client.",
-    ],
-    question: "What is holding production back, how serious is each problem, and what should change first?",
-    approach: [
-      {
-        title: "Examine the system critically",
-        text: "Reviewed both tools using business systems analysis practice and ISO 31000 and ISO 27005 risk frameworks.",
-      },
-      {
-        title: "Rate every weakness",
-        text: "Seven deficiencies, each with its operational impact and a severity rating.",
-      },
-      {
-        title: "Design the remedy",
-        text: "Dashboards, validated dropdowns, status colours, automatic allocation with clash detection, and an analytics layer for throughput, on-time delivery and SLA compliance.",
-      },
-      {
-        title: "Prototype it",
-        text: "An Excel scheduling prototype with validation and workload logic, where assigning an artist updates capacity automatically.",
-      },
-    ],
-    outcomes: [
-      "Four critical weaknesses to fix immediately: manual data entry, no real-time visibility, inability to scale and weak data security.",
-      "Three high-priority improvements: poor usability, missing automation logic and no performance monitoring.",
-      "A phased, costed improvement plan and a working prototype.",
-    ],
-    baLens: [
-      { skill: "As-is analysis", text: "Documented how the current tools really work and where they fail." },
-      { skill: "Risk-based prioritisation", text: "Rated each weakness so the studio knows what to fix first." },
-      { skill: "From requirements to solution", text: "Turned each weakness into a specific, buildable change." },
-      { skill: "Prototyping", text: "Showed the fix working instead of only describing it." },
-    ],
-    figures: [
-      { value: "7", label: "deficiencies" },
-      { value: "4", label: "critical" },
-    ],
-    visual: "fixfx-severity",
-    tools: "Excel, systems analysis, risk assessment",
-  },
-  {
-    id: "erp",
-    number: "11",
-    title: "ERP Adoption in Service vs Manufacturing",
-    shortTitle: "ERP adoption",
-    category: "strategy",
-    method: "Comparative analysis of information systems · Value chain",
-    setting: "Rolls-Royce's SAP programme compared with higher education and professional services",
-    hook: "Why the same ERP software lands so differently in a factory and a university, and what that means for choosing one.",
-    problem: [
-      "ERP promises to replace a tangle of departmental systems with one integrated platform on a common data model. But the software grew out of the factory, and its assumptions reflect a production line rather than a service encounter.",
-      "Organisations adopting it need to know which choices to copy and which to resist.",
-    ],
-    question: "Why do ERP adoption and roll-out differ between manufacturing and services, and what should each do?",
-    approach: [
-      {
-        title: "Anchor in real cases",
-        text: "Rolls-Royce's SAP implementation for manufacturing; universities and professional service firms for services.",
-      },
-      {
-        title: "Compare technological choices",
-        text: "Depth of integration, customisation against configuration, and on-premise against cloud deployment.",
-      },
-      {
-        title: "Compare economic choices",
-        text: "Manufacturing justifies ERP in working capital and throughput; services in utilisation and labour productivity, which are harder to isolate.",
-      },
-      {
-        title: "Add the sustainability lens",
-        text: "Deployment choices are also carbon choices, because they decide whose data centres and energy mix the system runs on.",
-      },
-    ],
-    outcomes: [
-      "ERP is not one practice but two. Manufacturers integrate deeply and pay in cost and rigidity; services wrap ERP around the back office.",
-      "There is no universally right way to adopt ERP, only choices that fit or do not fit the operating model.",
-    ],
-    recommendations: [
-      "Manufacturing: a two-tier hybrid, with the production core on premise or private cloud and corporate and analytics layers on public cloud.",
-      "Services: cloud-native ERP that treats people, time, projects and utilisation as first-class data, configured rather than customised.",
-      "Both: build supply-chain traceability and Scope 3 emissions into the data model from the start.",
-      "Both: judge ERP on sector-appropriate metrics rather than borrowed ones.",
-      "Both: choose cloud regions and providers on grid carbon intensity.",
-    ],
-    baLens: [
-      { skill: "Systems selection", text: "Matched the system to the operating model rather than the vendor's template." },
-      { skill: "Value chain thinking", text: "Showed which activities ERP strengthens in each sector and which run elsewhere." },
-      { skill: "Benefits measurement", text: "Argued for success measures that fit how each sector creates value." },
-      { skill: "Sustainability in requirements", text: "Treated carbon as a design requirement, not an afterthought." },
-    ],
-    figures: [{ value: "2", label: "sectors compared" }],
-    images: [
-      {
-        src: "/cases/erp-valuechain.webp",
-        alt: "Value chain diagram showing ERP covering most activities in manufacturing but only support activities in services",
-        caption: "ERP covers the core of manufacturing's value chain, but only the back office in services.",
-        wide: true,
-      },
-    ],
-    tools: "Comparative analysis, value chain analysis",
   },
 ];
 
@@ -943,12 +634,12 @@ export const catalogue: SkillDrawer[] = [
     label: "Decision analysis",
     cards: [
       { skill: "CATWOE", usedIn: "Case 01 NHS bowel screening" },
-      { skill: "SODA cognitive mapping", usedIn: "Case 09 Amazon" },
-      { skill: "MCDA", usedIn: "Case 01 NHS, Case 03 GlobalTech, Case 09 Amazon" },
+      { skill: "SODA cognitive mapping", usedIn: "MSc Amazon" },
+      { skill: "MCDA", usedIn: "Case 01 NHS, Case 03 GlobalTech, MSc Amazon" },
       { skill: "SMAA", usedIn: "Case 01 NHS bowel screening" },
-      { skill: "Scenario planning (Intuitive Logics)", usedIn: "Case 04 TSMC" },
-      { skill: "Resource-based view and VRIN", usedIn: "Case 04 TSMC" },
-      { skill: "Root cause analysis (Ishikawa, fault tree)", usedIn: "Case 05 WB Alloys, Case 03 GlobalTech" },
+      { skill: "Scenario planning (Intuitive Logics)", usedIn: "MSc TSMC" },
+      { skill: "Resource-based view and VRIN", usedIn: "MSc TSMC" },
+      { skill: "Root cause analysis (Ishikawa, fault tree)", usedIn: "Case 04 WB Alloys, Case 03 GlobalTech" },
       { skill: "Impact/feasibility matrix", usedIn: "Case 02 Census 2031" },
     ],
   },
@@ -958,8 +649,8 @@ export const catalogue: SkillDrawer[] = [
     cards: [
       { skill: "Monte Carlo simulation", usedIn: "Case 01 NHS bowel screening" },
       { skill: "Sensitivity analysis", usedIn: "Case 01 NHS, Case 02 Census 2031" },
-      { skill: "Forecasting (Holt-Winters)", usedIn: "Case 06 MAD Ltd" },
-      { skill: "Linear and mixed-integer programming", usedIn: "Case 07 Solar, Case 08 LLM scheduling" },
+      { skill: "Forecasting (Holt-Winters)", usedIn: "MSc MAD Ltd" },
+      { skill: "Linear and mixed-integer programming", usedIn: "MSc solar and scheduling models" },
       { skill: "Inequality metrics (slope index of inequality)", usedIn: "Case 01 NHS bowel screening" },
     ],
   },
@@ -968,14 +659,14 @@ export const catalogue: SkillDrawer[] = [
     label: "Data and tools",
     cards: [
       { skill: "Python", usedIn: "Case 01 NHS bowel screening" },
-      { skill: "Excel (Solver, VBA)", usedIn: "Case 06 MAD Ltd, Case 01 NHS, Accenture" },
+      { skill: "Excel (Solver, VBA)", usedIn: "MSc MAD Ltd, Case 01 NHS, Accenture" },
       { skill: "SQL", usedIn: "Accenture" },
       { skill: "Power BI", usedIn: "PL-300, Accenture" },
       { skill: "Azure SQL", usedIn: "DP-300" },
       { skill: "Postman", usedIn: "Accenture" },
       { skill: "JIRA, Azure DevOps, ServiceNow", usedIn: "Accenture" },
       { skill: "AWS", usedIn: "Accenture" },
-      { skill: "SharePoint", usedIn: "Accenture, Case 05 WB Alloys" },
+      { skill: "SharePoint", usedIn: "Accenture, Case 04 WB Alloys" },
     ],
   },
   {
@@ -985,7 +676,7 @@ export const catalogue: SkillDrawer[] = [
       { skill: "Agile/Scrum", usedIn: "Accenture" },
       { skill: "Release readiness", usedIn: "Accenture" },
       { skill: "Risk registers", usedIn: "Accenture" },
-      { skill: "Phased roadmaps with gates", usedIn: "Case 05 WB Alloys" },
+      { skill: "Phased roadmaps with gates", usedIn: "Case 04 WB Alloys" },
     ],
   },
   {
@@ -1005,7 +696,7 @@ export const catalogue: SkillDrawer[] = [
       { skill: "Claude Code", usedIn: "Case 01 NHS" },
       { skill: "GitHub Copilot", usedIn: "GH-300" },
       { skill: "Lovable", usedIn: "Case 03 GlobalTech" },
-      { skill: "Critical evaluation of LLM output", usedIn: "Case 08 LLM scheduling" },
+      { skill: "Critical evaluation of LLM output", usedIn: "MSc LLM scheduling" },
     ],
   },
 ];
@@ -1015,6 +706,7 @@ export const education = {
     institution: "University of Strathclyde · Strathclyde Business School",
     award: "MSc Business Analysis and Consulting",
     result: "Distinction",
+    expected: true,
     dates: "Jan 2026 to Jan 2027",
     scholarship: "£11,000 merit scholarship (Dean's Excellence Scholarship)",
     records: [

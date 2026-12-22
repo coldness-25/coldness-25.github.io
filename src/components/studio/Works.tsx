@@ -56,6 +56,11 @@ export function Works({ onOpen }: { onOpen: (id: string) => void }) {
       <h2 id="works-title" className="giant">
         WORKS<sup>{caseFiles.length}</sup>
       </h2>
+      <p className="works-intro">
+        Four projects, chosen for business analyst and consulting roles. Each shows a different part of the job:
+        advising a client on a real decision, prioritising a public budget, taking requirements through to acceptance,
+        and turning a root cause into a roadmap.
+      </p>
       <div className="works-grid">
         {caseFiles.map((file, i) => (
           <article key={file.id} className="work">
@@ -69,6 +74,14 @@ export function Works({ onOpen }: { onOpen: (id: string) => void }) {
             <p className="work-kind">{categories[file.category].label}</p>
             <p className="work-method">{file.method}</p>
             <p className="work-desc">{file.hook}</p>
+            <div className="work-fit">
+              <p className="work-fit-tag">WHAT IT SHOWS A HIRING MANAGER</p>
+              <ul>
+                {file.fit.shows.map((t) => (
+                  <li key={t}>{t}</li>
+                ))}
+              </ul>
+            </div>
           </article>
         ))}
       </div>

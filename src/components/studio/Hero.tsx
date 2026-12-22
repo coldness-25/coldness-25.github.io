@@ -133,7 +133,7 @@ export function Hero() {
         </h1>
         <p className="sr-only">
           {identity.name}, business analyst in Glasgow. Ex-Accenture QA Test Engineer, MSc Business Analysis and
-          Consulting with Distinction.
+          Consulting, expected Distinction.
         </p>
       </div>
 

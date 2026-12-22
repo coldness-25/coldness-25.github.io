@@ -48,11 +48,13 @@ export default function App() {
       <main id="main">
         <SwarmHero />
         <About />
+        {/* Experience comes straight after the introduction: it is what a
+            recruiter looks for first. */}
+        <Record onOpenDocument={setDocId} />
         <AuditDive onOpen={setCaseId} />
-        <Switchboard />
         <Works onOpen={setCaseId} />
         <Services onOpen={setCaseId} />
-        <Record onOpenDocument={setDocId} />
+        <Switchboard />
         <Connect />
       </main>
       <CaseFileDialog caseId={caseId} onClose={closeCase} onSelect={setCaseId} />

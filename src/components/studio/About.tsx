@@ -121,7 +121,7 @@ function DeskNotes() {
           </div>
           <div>
             <dt className="word">Distinction</dt>
-            <dd>MSc Business Analysis and Consulting</dd>
+            <dd>Expected · MSc Business Analysis and Consulting, Strathclyde</dd>
           </div>
         </dl>
         <span className="glance-stamp" aria-hidden="true">

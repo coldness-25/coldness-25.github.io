@@ -32,21 +32,28 @@ export function Switchboard() {
     return () => window.removeEventListener("resize", f);
   }, []);
 
+  // The board grows with the number of skills, so adding a line never
+  // pushes jacks off the panel.
   const L = useMemo(() => {
     const cols = narrow ? 4 : 6;
+    const skillRows = Math.ceil(skills.length / cols);
+    if (narrow) {
+      const top = 54 + (skillRows - 1) * 74 + 112;
+      return {
+        w: 390,
+        h: top + (Math.ceil(projects.length / 3) - 1) * 72 + 58,
+        s: skills.map((_, i) => ({ x: 54 + (i % cols) * 94, y: 54 + Math.floor(i / cols) * 74 })),
+        p: projects.map((_, i) => ({ x: 75 + (i % 3) * 120, y: top + Math.floor(i / 3) * 72 })),
+      };
+    }
+    const h = Math.max(540, 62 + (skillRows - 1) * 99 + 78);
+    const plateRows = Math.ceil(projects.length / 2);
+    const gap = plateRows > 1 ? Math.min(150, (h - 120) / (plateRows - 1)) : 0;
     return {
-      w: narrow ? 390 : 1300,
-      h: narrow ? 900 : 540,
-      s: skills.map((_, i) =>
-        narrow
-          ? { x: 54 + (i % cols) * 94, y: 54 + Math.floor(i / cols) * 74 }
-          : { x: 92 + (i % cols) * 130, y: 62 + Math.floor(i / cols) * 99 },
-      ),
-      p: projects.map((_, i) =>
-        narrow
-          ? { x: 75 + (i % 3) * 120, y: 626 + Math.floor(i / 3) * 72 }
-          : { x: 978 + (i % 2) * 200, y: 60 + Math.floor(i / 2) * 84 },
-      ),
+      w: 1300,
+      h,
+      s: skills.map((_, i) => ({ x: 92 + (i % cols) * 130, y: 62 + Math.floor(i / cols) * 99 })),
+      p: projects.map((_, i) => ({ x: 978 + (i % 2) * 200, y: 60 + Math.floor(i / 2) * gap })),
     };
   }, [narrow]);
 

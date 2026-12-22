@@ -47,17 +47,10 @@ export function CaseFileDialog({ caseId, onClose, onSelect }: Props) {
           <div className="cs-scroll" ref={scroller}>
             <article>
               <Cover file={file} />
-              <Problem file={file} />
-              <Approach file={file} />
-              {file.visual && (
-                <section className="cs-section">
-                  <SectionHead n="03" label="The model at a glance" />
-                  <CaseVisualBlock kind={file.visual} />
-                </section>
-              )}
-              {file.images && file.images.length > 0 && <Evidence file={file} />}
-              <Outcome file={file} />
-              <Lens file={file} />
+              <Fit file={file} />
+              {numbered(file).map(([n, part]) => (
+                <Part key={part} part={part} n={n} file={file} />
+              ))}
               {(file.tools || file.exhibit) && (
                 <footer className="cs-tools">
                   {file.tools && (
@@ -129,10 +122,87 @@ function Cover({ file }: { file: CaseFile }) {
   );
 }
 
-function Problem({ file }: { file: CaseFile }) {
+type PartId = "problem" | "approach" | "visual" | "evidence" | "deliverables" | "outcome" | "lens";
+
+// The sections a case has, in order, numbered from 01 so the count never skips.
+function numbered(file: CaseFile): [string, PartId][] {
+  const parts: PartId[] = ["problem", "approach"];
+  if (file.visual) parts.push("visual");
+  if (file.images?.length) parts.push("evidence");
+  parts.push("deliverables", "outcome", "lens");
+  return parts.map((p, i) => [String(i + 1).padStart(2, "0"), p]);
+}
+
+function Part({ part, n, file }: { part: PartId; n: string; file: CaseFile }) {
+  switch (part) {
+    case "problem":
+      return <Problem file={file} n={n} />;
+    case "approach":
+      return <Approach file={file} n={n} />;
+    case "visual":
+      return (
+        <section className="cs-section">
+          <SectionHead n={n} label="The model at a glance" />
+          <CaseVisualBlock kind={file.visual!} />
+        </section>
+      );
+    case "evidence":
+      return <Evidence file={file} n={n} />;
+    case "deliverables":
+      return <Deliverables file={file} n={n} />;
+    case "outcome":
+      return <Outcome file={file} n={n} />;
+    default:
+      return <Lens file={file} n={n} />;
+  }
+}
+
+// Written for a recruiter or hiring manager reading this case first.
+function Fit({ file }: { file: CaseFile }) {
+  return (
+    <section className="cs-section cs-fit" aria-labelledby="case-fit">
+      <p className="cs-sub" id="case-fit">
+        WHY THIS CASE IS HERE · FOR THE HIRING MANAGER
+      </p>
+      <div className="cs-fit-grid">
+        <div>
+          <p className="cs-fit-lead">{file.fit.headline}</p>
+          <ul className="cs-fit-shows" aria-label="What it shows">
+            {file.fit.shows.map((t) => (
+              <li key={t}>{t}</li>
+            ))}
+          </ul>
+        </div>
+        <dl className="cs-facts">
+          {file.fit.facts.map((f) => (
+            <div key={f.label}>
+              <dt>{f.label}</dt>
+              <dd>{f.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+  );
+}
+
+function Deliverables({ file, n }: { file: CaseFile; n: string }) {
+  return (
+    <section className="cs-section cs-deliv">
+      <SectionHead n={n} label="What was handed over" />
+      <ol className="cs-deliv-list">
+        {file.deliverables.map((d) => (
+          <li key={d.slice(0, 30)}>{d}</li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
+function Problem({ file, n }: { file: CaseFile; n: string }) {
   return (
     <section className="cs-section cs-problem">
-      <SectionHead n="01" label="The problem" />
+      <SectionHead n={n} label="The problem" />
       <div className="cs-two">
         <div className="cs-prose">
           {file.problem.map((p) => (
@@ -150,10 +220,10 @@ function Problem({ file }: { file: CaseFile }) {
   );
 }
 
-function Approach({ file }: { file: CaseFile }) {
+function Approach({ file, n }: { file: CaseFile; n: string }) {
   return (
     <section className="cs-section">
-      <SectionHead n="02" label="How it was solved" />
+      <SectionHead n={n} label="How it was solved" />
       <ol className="cs-steps">
         {file.approach.map((s, i) => (
           <li key={s.title}>
@@ -169,10 +239,10 @@ function Approach({ file }: { file: CaseFile }) {
   );
 }
 
-function Evidence({ file }: { file: CaseFile }) {
+function Evidence({ file, n }: { file: CaseFile; n: string }) {
   return (
     <section className="cs-section">
-      <SectionHead n={file.visual ? "04" : "03"} label="Evidence from the work" />
+      <SectionHead n={n} label="Evidence from the work" />
       <div className="cs-gallery" style={{ "--cols": Math.min(3, file.images!.filter((i) => !i.wide).length || 1) } as CSSProperties}>
         {file.images!.map((img) => (
           <figure key={img.src} className={img.wide ? "wide" : ""}>
@@ -187,11 +257,10 @@ function Evidence({ file }: { file: CaseFile }) {
   );
 }
 
-function Outcome({ file }: { file: CaseFile }) {
-  const n = 3 + (file.visual ? 1 : 0) + (file.images?.length ? 1 : 0);
+function Outcome({ file, n }: { file: CaseFile; n: string }) {
   return (
     <section className="cs-section cs-outcome">
-      <SectionHead n={String(n).padStart(2, "0")} label="What it delivered" />
+      <SectionHead n={n} label="What it delivered" />
       <ul className="cs-results">
         {file.outcomes.map((o) => (
           <li key={o.slice(0, 30)}>{o}</li>
@@ -211,11 +280,10 @@ function Outcome({ file }: { file: CaseFile }) {
   );
 }
 
-function Lens({ file }: { file: CaseFile }) {
-  const n = 4 + (file.visual ? 1 : 0) + (file.images?.length ? 1 : 0);
+function Lens({ file, n }: { file: CaseFile; n: string }) {
   return (
     <section className="cs-section cs-lens">
-      <SectionHead n={String(n).padStart(2, "0")} label="Why it matters for a BA and consultant" />
+      <SectionHead n={n} label="Why it matters for a BA and consultant" />
       <div className="cs-lens-grid">
         {file.baLens.map((l) => (
           <div key={l.skill}>

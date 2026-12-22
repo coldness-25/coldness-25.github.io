@@ -15,7 +15,7 @@ export function Record({ onOpenDocument }: { onOpenDocument: (id: string) => voi
 
   return (
     <section id="record" className="record" aria-labelledby="record-title">
-      <SectionBar label="THE RECORD" />
+      <SectionBar label="THE RECORD · EXPERIENCE AND EDUCATION" />
       <h2 id="record-title" className="giant">
         RECORD<sup>{jobs.length}</sup>
       </h2>
@@ -57,7 +57,7 @@ export function Record({ onOpenDocument }: { onOpenDocument: (id: string) => voi
         <div className="edu-row">
           <span className="edu-result">
             {education.msc.result}
-            <small>MSc final result</small>
+            <small>Expected · MSc final result</small>
           </span>
           <div>
             <h3>{education.msc.award}</h3>
